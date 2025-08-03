@@ -1,0 +1,536 @@
+/* 가치관 궤도 모임방 전체 뷰 */
+.value-orbit-rooms-view {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.back-btn {
+  align-self: flex-start;
+  margin-bottom: 18px;
+  background: rgba(40,40,60,0.45);
+  color: #b7baff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px 0 rgba(80,80,180,0.08);
+  transition: background 0.18s, color 0.18s;
+}
+.back-btn:hover {
+  background: rgba(120,108,255,0.18);
+  color: #fff;
+}
+
+.rooms-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #e6e6fa;
+  margin-bottom: 22px;
+  letter-spacing: 0.01em;
+}
+
+.rooms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.rooms-title-section {
+  flex: 1;
+}
+
+.filter-info {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 4px 0 0 0;
+  font-weight: 400;
+}
+
+.create-room-btn {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+}
+
+.create-room-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+.create-room-btn:active {
+  transform: translateY(0);
+}
+
+/* 지역 필터 */
+.region-filter {
+  width: 100%;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b7baff;
+  min-width: 60px;
+}
+
+.region-select {
+  background: rgba(40, 40, 60, 0.6);
+  border: 1.5px solid rgba(120, 120, 255, 0.2);
+  border-radius: 12px;
+  color: #e6e6fa;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  outline: none;
+  backdrop-filter: blur(10px);
+  flex: 1;
+  max-width: 150px;
+}
+
+.region-select:hover {
+  border-color: rgba(120, 120, 255, 0.4);
+  background: rgba(40, 40, 60, 0.8);
+}
+
+.region-select:focus {
+  border-color: #7a6cff;
+  box-shadow: 0 0 0 3px rgba(122, 108, 255, 0.2);
+}
+
+.region-select option {
+  background: #2a2a40;
+  color: #e6e6fa;
+  padding: 8px;
+}
+
+.rooms-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-card {
+  background: rgba(30, 30, 50, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.13), 0 1.5px 8px 0 rgba(80,80,180,0.10);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(120,120,255,0.10);
+  background-image: linear-gradient(120deg, rgba(80,120,255,0.10) 0%, rgba(180,80,255,0.08) 100%);
+  color: #fff;
+  padding: 2px 6px;
+  cursor: pointer;
+  transition: box-shadow 0.18s, border 0.18s, transform 0.13s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.room-card:hover {
+  border: 2.5px solid #7a6cff;
+  box-shadow: 0 6px 32px 0 rgba(120,108,255,0.18), 0 2px 12px 0 rgba(180,80,255,0.13);
+  transform: translateY(-2px) scale(1.018);
+  z-index: 2;
+}
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0px;
+}
+
+.room-title-desc {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.host-favorites-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #9d9fff;
+  margin-bottom: 2px;
+}
+
+.host-favorites {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.favorite-item {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b7baff;
+  background: rgba(183, 186, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(183, 186, 255, 0.2);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.room-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+
+.room-region {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #baffb7;
+  background: rgba(186, 255, 183, 0.15);
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(186, 255, 183, 0.2);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.room-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffb7ba;
+  background: rgba(255, 183, 186, 0.15);
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 183, 186, 0.2);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.room-members {
+  font-size: 0.9rem;
+  color: #a6a6d6;
+  margin-top: 0px;
+}
+
+.host-favorites {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.host-favorite-item {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #b7baff;
+  background: rgba(183, 186, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(183, 186, 255, 0.2);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .value-orbit-rooms-view {
+    padding: 18px 0 0 0;
+  }
+  .room-card {
+    padding: 5px 8px 4px 8px;
+  }
+  .rooms-title {
+    font-size: 1.08rem;
+  }
+  .filter-info {
+    font-size: 0.8rem;
+  }
+  .rooms-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .create-room-btn {
+    align-self: flex-end;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .region-filter {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+  
+  .filter-label {
+    font-size: 0.85rem;
+    min-width: 50px;
+  }
+  
+  .region-select {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    max-width: 120px;
+  }
+  .room-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .room-title-desc {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .host-favorites-label {
+    font-size: 0.8rem;
+  }
+  
+  .host-favorites {
+    gap: 6px;
+  }
+  
+  .favorite-item {
+    font-size: 0.8rem;
+    padding: 2px 6px;
+  }
+  
+  .room-info {
+    gap: 6px;
+    margin-top: 4px;
+  }
+  
+  .room-region {
+    font-size: 0.88rem;
+    padding: 3px 8px;
+  }
+  
+  .room-date {
+    font-size: 0.88rem;
+    padding: 3px 8px;
+  }
+  
+  .room-desc {
+    font-size: 0.95rem;
+  }
+  .room-members {
+    font-size: 0.91rem;
+  }
+}
+
+/* 로딩 및 빈 상태 메시지 */
+.loading-message {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  padding: 3rem;
+}
+
+/* 개선된 빈 상태 UI */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  min-height: 400px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.empty-content {
+  max-width: 400px;
+}
+
+.empty-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.empty-description {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+.empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.create-first-room-btn {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  color: white;
+  padding: 16px 32px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.create-first-room-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.4);
+}
+
+.create-first-room-btn:active {
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+.empty-suggestions {
+  width: 100%;
+}
+
+.suggestions-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
+}
+
+.suggestion-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.suggestion-tag {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.suggestion-tag:hover {
+  background: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+  transform: translateY(-1px);
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  .empty-state {
+    padding: 3rem 1.5rem;
+    min-height: 350px;
+  }
+  
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .empty-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .empty-description {
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+  
+  .create-first-room-btn {
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+  
+  .suggestion-tags {
+    gap: 6px;
+  }
+  
+  .suggestion-tag {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* 기존 빈 메시지 스타일 (하위 호환성) */
+.empty-message {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 3rem;
+}
+
+.empty-message p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.empty-message p:first-child {
+  font-weight: 500;
+}
+
+/* 새로운 모임 카드 스타일 */
+.room-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 0.5rem;
+}
+
+.room-description {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.room-category {
+  font-size: 0.8rem;
+  color: #8b5cf6;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* 테스트 버튼 관련 스타일 제거됨 */ 

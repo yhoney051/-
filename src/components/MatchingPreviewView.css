@@ -1,0 +1,236 @@
+@import '../styles/common.css';
+
+.matching-preview-view {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+  margin-bottom: 32px;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.matching-container {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+}
+
+.matching-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.step-indicator {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(99, 102, 241, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.step-number {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.step-total {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 2px;
+}
+
+.matching-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+  line-height: 1.3;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.matching-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.user-preferences-summary {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.preference-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.preference-icon {
+  font-size: 20px;
+}
+
+.preference-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.life-direction-info {
+  text-align: center;
+  margin-bottom: 32px;
+  background: rgba(99, 102, 241, 0.1);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.life-direction-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.life-direction-text strong {
+  color: rgba(255, 255, 255, 1);
+  font-weight: 700;
+}
+
+.life-direction-highlight {
+  color: #8b5cf6;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+
+.matching-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.matching-preview-section {
+  margin-bottom: 32px;
+}
+
+.matching-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.continue-btn {
+  padding: 16px 32px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: none;
+  min-width: 200px;
+}
+
+.continue-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.continue-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.continue-btn.primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+}
+
+.continue-btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .matching-preview-view {
+    padding: 20px 16px;
+  }
+
+  .matching-container {
+    padding: 24px;
+  }
+
+  .matching-title {
+    font-size: 26px;
+  }
+
+  .matching-subtitle {
+    font-size: 16px;
+  }
+
+  .user-preferences-summary {
+    gap: 16px;
+  }
+
+  .preference-item {
+    padding: 10px 16px;
+  }
+
+  .matching-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .continue-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}

@@ -1,0 +1,386 @@
+/* 취향 통계 컴포넌트 스타일 */
+
+.preference-stats {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0f0f0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.preference-stats.compact {
+  padding: 16px;
+  max-width: 400px;
+}
+
+/* 헤더 */
+.stats-header {
+  text-align: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #f5f5f5;
+  padding-bottom: 16px;
+}
+
+.stats-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 8px 0;
+}
+
+.total-users {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* 로딩 상태 */
+.loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: #7f8c8d;
+  margin: 0;
+}
+
+/* 에러 상태 */
+.error {
+  text-align: center;
+  padding: 40px 20px;
+  color: #e74c3c;
+}
+
+.retry-button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background: #2980b9;
+}
+
+/* 통계 콘텐츠 */
+.stats-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-item {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.stat-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-icon {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(52, 152, 219, 0.1);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stat-info h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 4px 0;
+}
+
+.preference-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #34495e;
+  margin: 0;
+}
+
+/* 통계 데이터 */
+.stat-data {
+  margin-left: 52px;
+}
+
+.stat-numbers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.count {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.percentage {
+  font-size: 16px;
+  color: #7f8c8d;
+}
+
+/* 인기도 표시 바 */
+.popularity-indicator {
+  height: 8px;
+  background: #ecf0f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.popularity-indicator.small {
+  height: 6px;
+  margin-bottom: 4px;
+}
+
+.popularity-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease-out;
+}
+
+.popularity-bar.high {
+  background: #e74c3c;
+}
+
+.popularity-bar.medium-high {
+  background: #f39c12;
+}
+
+.popularity-bar.medium {
+  background: #f1c40f;
+}
+
+.popularity-bar.low {
+  background: #3498db;
+}
+
+.popularity-bar.rare {
+  background: #9b59b6;
+}
+
+.popularity-text {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 가치관 목록 */
+.life-directions-list {
+  margin-left: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.life-direction-item {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.direction-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.direction-title {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+.direction-stats {
+  display: flex;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.direction-stats .count {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.direction-stats .percentage {
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+/* 유사도 정보 */
+.similarity-data {
+  margin-left: 52px;
+}
+
+.similarity-count {
+  margin-bottom: 12px;
+}
+
+.similarity-count .count {
+  font-size: 24px;
+  font-weight: 700;
+  color: #27ae60;
+  margin-right: 8px;
+}
+
+.similarity-text {
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.similarity-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(39, 174, 96, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.score-label {
+  font-size: 14px;
+  color: #27ae60;
+}
+
+.score-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #27ae60;
+}
+
+/* 푸터 */
+.stats-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.refresh-button {
+  background: transparent;
+  border: 1px solid #3498db;
+  color: #3498db;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+}
+
+.refresh-button:hover {
+  background: #3498db;
+  color: white;
+}
+
+.last-updated {
+  font-size: 12px;
+  color: #95a5a6;
+  margin: 0;
+}
+
+/* 컴팩트 모드 */
+.preference-stats.compact .stats-header h3 {
+  font-size: 18px;
+}
+
+.preference-stats.compact .stat-item {
+  padding: 16px;
+}
+
+.preference-stats.compact .stat-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+}
+
+.preference-stats.compact .count {
+  font-size: 18px;
+}
+
+.preference-stats.compact .preference-name {
+  font-size: 16px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .preference-stats {
+    padding: 16px;
+    margin: 0 16px;
+  }
+  
+  .stat-data,
+  .life-directions-list,
+  .similarity-data {
+    margin-left: 0;
+  }
+  
+  .stat-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+  
+  .stats-footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .direction-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

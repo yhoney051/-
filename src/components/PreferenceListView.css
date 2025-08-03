@@ -1,0 +1,282 @@
+.preference-list-view {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  position: relative;
+}
+
+.preference-list-view .back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.preference-list-view .back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-2px);
+}
+
+.preference-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding-top: 50px;
+}
+
+/* 헤더 */
+.preference-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0;
+}
+
+.header-subtitle strong {
+  color: #ffeb3b;
+  font-weight: 600;
+}
+
+/* 탭 */
+.preference-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 3px;
+  margin-bottom: 18px;
+}
+
+.tab-button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 17px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.tab-button.active {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.tab-button:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 콘텐츠 */
+.preference-content {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 16px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 17px;
+  margin-bottom: 4px;
+  color: #ffeb3b;
+}
+
+.section-header p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* 취향 리스트 */
+.preference-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preference-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 12px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.preference-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.preference-rank {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffeb3b;
+  min-width: 24px;
+  text-align: center;
+}
+
+.preference-icon {
+  font-size: 18px;
+  margin: 0 10px;
+}
+
+.preference-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.preference-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preference-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.preference-count {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.preference-percentage {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.preference-bar {
+  width: 60px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-left: 10px;
+}
+
+.preference-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #66bb6a);
+  border-radius: 2px;
+  transition: width 0.4s ease-out;
+}
+
+/* 로딩 상태 */
+.loading-state {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.loading-spinner {
+  font-size: 48px;
+  animation: pulse 2s infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.loading-state p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 빈 상태 */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  opacity: 0.7;
+}
+
+.empty-state p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 하단 안내 */
+.preference-footer {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.footer-info p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 4px 0;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .preference-container {
+    padding-top: 45px;
+  }
+  
+  .header-title {
+    font-size: 18px;
+  }
+  
+  .preference-item {
+    padding: 10px;
+  }
+  
+  .preference-bar {
+    width: 50px;
+  }
+  
+  .tab-button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .preference-content {
+    padding: 12px;
+  }
+}

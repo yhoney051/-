@@ -1,0 +1,263 @@
+.room-match-preview {
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(30, 30, 50, 0.3);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+}
+
+.preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.placeholder-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.preview-placeholder p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.preview-header {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.preview-header h3 {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.preview-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.preview-room-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-info {
+  margin-bottom: 12px;
+}
+
+.room-title {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.room-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: nowrap;
+}
+
+.room-detail-item {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.room-detail-divider {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.room-location {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  margin-bottom: 20px;
+  white-space: nowrap;
+}
+
+.members-table {
+  margin-bottom: 20px;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 80px 60px 1.2fr 1.3fr;
+  gap: 8px;
+  padding: 12px 8px;
+  background: rgba(99, 102, 241, 0.15);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 80px 60px 1.2fr 1.3fr;
+  gap: 8px;
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.table-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.table-cell {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  word-break: keep-all;
+  min-width: 0;
+  padding: 2px;
+}
+
+.table-header .table-cell {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 1);
+  font-size: 13px;
+}
+
+.member-name {
+  font-weight: 600;
+}
+
+.member-age {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.member-movie, .member-artist {
+  font-size: 12px;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.match-indicator {
+  color: #8b5cf6;
+  font-weight: 600;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.join-invitation {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.invitation-text {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.invitation-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.join-room-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+  width: 100%;
+}
+
+.join-room-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+.join-room-btn:active {
+  transform: translateY(0);
+}
+
+/* 반응형 스타일 */
+@media (max-width: 768px) {
+  .room-match-preview {
+    padding: 16px;
+  }
+  
+  .table-header, .table-row {
+    grid-template-columns: 70px 45px 1fr 1fr;
+    gap: 4px;
+    padding: 8px 4px;
+  }
+  
+  .table-cell {
+    font-size: 12px;
+  }
+  
+  .table-header .table-cell {
+    font-size: 11px;
+  }
+  
+  .member-movie, .member-artist {
+    font-size: 11px;
+  }
+  
+  .match-indicator {
+    font-size: 10px;
+  }
+  
+  .room-detail-item {
+    font-size: 14px;
+  }
+  
+  .room-location {
+    font-size: 13px;
+  }
+
+  .room-details {
+    gap: 8px;
+  }
+  
+  .preview-header h3 {
+    font-size: 1.2rem;
+  }
+}
