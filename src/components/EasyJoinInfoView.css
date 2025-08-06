@@ -12,16 +12,23 @@
   max-width: 400px;
   width: 100%;
   text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .easy-join-info-title {
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .easy-join-info-subtitle {
@@ -76,6 +83,11 @@
 @media (max-width: 480px) {
   .easy-join-info-view {
     padding: 1.5rem 1rem;
+  }
+  
+  .easy-join-info-container {
+    padding: 1.5rem;
+    max-width: 350px;
   }
   
   .easy-join-info-title {

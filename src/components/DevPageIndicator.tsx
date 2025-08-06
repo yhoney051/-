@@ -2,7 +2,7 @@ import React from 'react';
 
 interface DevPageIndicatorProps {
   pageNumber: string;
-  pageName: string;
+  pageName?: string;
 }
 
 const DevPageIndicator: React.FC<DevPageIndicatorProps> = ({ pageNumber, pageName }) => {
@@ -26,7 +26,7 @@ const DevPageIndicator: React.FC<DevPageIndicatorProps> = ({ pageNumber, pageNam
       fontFamily: 'monospace',
       border: '1px solid #fff'
     }}>
-      #{pageNumber} {pageName}
+      #{pageNumber}{pageName ? ` ${pageName}` : ''}
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React from 'react';
 import './EasyJoinInfoView.css';
+import DevPageIndicator from './DevPageIndicator';
 
 interface EasyJoinInfoViewProps {
   onNext: () => void;
@@ -16,13 +17,14 @@ const EasyJoinInfoView: React.FC<EasyJoinInfoViewProps> = ({
 }) => {
   return (
     <div className="easy-join-info-view">
+      <DevPageIndicator pageNumber="2" />
       <div className="easy-join-info-container">
         <h1 className="easy-join-info-title">
           ⚡ 간편 참여
         </h1>
         
         <p className="easy-join-info-subtitle">
-          지금은 취향만 저장하고, 끌리는 금요일엔 버튼 한 번으로 합류해보세요!
+          지금은 취향만 저장해 두고 가세요. 근처에 모임이 있을 때 알려 드릴게요.
         </p>
 
         <div className="easy-join-info-actions">

@@ -28,66 +28,67 @@ const AutoMatchStep2_5View: React.FC<AutoMatchStep2_5ViewProps> = ({
 }) => {
   return (
     <div className="auto-match-result-view">
-      <DevPageIndicator pageNumber="4-2" pageName="행복한상상" />
+      <DevPageIndicator pageNumber="4-2.5" pageName="알림미리보기" />
       <button className="back-btn" onClick={onBack}>← 뒤로</button>
       
       <ProgressIndicator 
-        currentStep={2} 
+        currentStep={3} 
         totalSteps={4} 
-        stepTitles={['발견 & 상세정보', '행복한 상상', '알림 미리보기', '다음 단계']}
+        stepTitles={['발견 & 상세정보', '정기 모임', '알림 미리보기', '다음 단계']}
       />
       
       <div className="match-result-container">
-        <div className="imagination-header">
-          <div className="imagination-icon">✨</div>
-          <h2 className="imagination-title">이런 만남을 상상해보세요</h2>
-          <p className="imagination-subtitle">같은 취향을 가진 사람들과의 즐거운 시간</p>
+        <div className="notification-preview-header">
+          <div className="notification-icon">📱</div>
+          <h2 className="notification-title">알림미리보기</h2>
+          <p className="notification-subtitle">매주 금요일 내 근처에서 모임이 열려요</p>
         </div>
 
-        {/* 상상 시나리오들 */}
-        <div className="imagination-scenarios">
-          <div className="scenario-card">
-            <div className="scenario-icon">🎵</div>
-            <div className="scenario-content">
-              <h3 className="scenario-title">{favoriteArtist} 이야기로 시작되는 대화</h3>
-              <p className="scenario-description">
-                "저도 {favoriteArtist} 정말 좋아해요! 어떤 곡을 가장 좋아하세요?"<br/>
-                자연스럽게 이어지는 음악 취향 대화 ♪
-              </p>
+        {/* 알림 미리보기 콘텐츠 */}
+        <div className="notification-preview-content">
+          <div className="notification-card">
+            <div className="notification-header">
+              <span className="notification-badge">🔔 새 모임 알림</span>
+              <span className="notification-time">매주 금요일</span>
             </div>
-          </div>
-
-          <div className="scenario-card">
-            <div className="scenario-icon">🎬</div>
-            <div className="scenario-content">
-              <h3 className="scenario-title">{favoriteMovie} 감상평 나누기</h3>
-              <p className="scenario-description">
-                "그 장면에서 정말 감동받았어요!" <br/>
-                같은 영화를 본 사람만 알 수 있는 특별한 공감 🎭
-              </p>
-            </div>
-          </div>
-
-          {lifeDirection && (
-            <div className="scenario-card featured">
-              <div className="scenario-icon">💫</div>
-              <div className="scenario-content">
-                <h3 className="scenario-title">'{lifeDirection.title}'에 대한 깊은 이야기</h3>
-                <p className="scenario-description">
-                  서로의 가치관이 통하는 사람들과<br/>
-                  진솔한 대화를 나누는 특별한 시간 ✨
-                </p>
+            
+            <div className="notification-body">
+              <h3 className="notification-meeting-title">
+                {favoriteMovie}을 좋아하거나 {favoriteArtist}를 좋아하는 사람들의 모임
+              </h3>
+              
+              <div className="notification-details">
+                <div className="detail-item">
+                  <span className="detail-icon">📍</span>
+                  <span className="detail-text">내 근처에서</span>
+                </div>
+                <div className="detail-item">
+                  <span className="detail-icon">👥</span>
+                  <span className="detail-text">4명의 멤버</span>
+                </div>
+                <div className="detail-item">
+                  <span className="detail-icon">⏰</span>
+                  <span className="detail-text">매주 금요일 저녁</span>
+                </div>
               </div>
+              
+              <p className="notification-description">
+                언제든 원하는 주 금요일에 자유롭게 참석할 수 있어요!
+              </p>
             </div>
-          )}
+            
+            <div className="notification-actions">
+              <button className="notification-join-btn">💭 관심있어요</button>
+              <button className="notification-pass-btn">다음에 할게요</button>
+            </div>
+          </div>
         </div>
-
 
         {/* 다음 버튼 */}
         <div className="continue-section">
-          <button className="continue-btn imagination-btn" onClick={onNext}>
-            <span className="btn-icon">🌟</span>
-            이런 만남, 기대돼요!
+          <button className="continue-btn notification-btn" onClick={onNext}>
+            <span className="btn-icon">✨</span>
+            이런 알림이 와요!
           </button>
         </div>
       </div>

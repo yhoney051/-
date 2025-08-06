@@ -27,6 +27,10 @@ import InterestStep2View from './components/InterestStep2View';
 import InterestStep3View from './components/InterestStep3View';
 import WeeklyMeetingInfoView from './components/WeeklyMeetingInfoView';
 import EasyJoinInfoView from './components/EasyJoinInfoView';
+import GenderSelectionView from './components/GenderSelectionView';
+import AgeInputView from './components/AgeInputView';
+import RegionSelectionView from './components/RegionSelectionView';
+import ContactInputView from './components/ContactInputView';
 import WeeklyMatchNotification from './components/WeeklyMatchNotification';
 import { AuthService } from './lib/auth';
 import { supabase } from './lib/supabase';
@@ -63,7 +67,7 @@ interface UserState {
   };
 }
 
-type Screen = 'life' | 'artist' | 'movie' | 'matching' | 'preferences' | 'orbit' | 'rooms' | 'roomDetail' | 'signup' | 'createRoom' | 'login' | 'joinConfirm' | 'profile' | 'editProfile' | 'autoMatchResult' | 'autoMatchStep1' | 'weeklyMeetingInfo' | 'easyJoinInfo' | 'autoMatchStep2_5' | 'autoMatchStep2_6' | 'autoMatchStep3' | 'interestRegistration' | 'interestStep1' | 'interestStep2' | 'interestStep3' | 'preferenceList';
+type Screen = 'life' | 'artist' | 'movie' | 'matching' | 'preferences' | 'orbit' | 'rooms' | 'roomDetail' | 'signup' | 'createRoom' | 'login' | 'joinConfirm' | 'profile' | 'editProfile' | 'autoMatchResult' | 'autoMatchStep1' | 'weeklyMeetingInfo' | 'autoMatchStep2_5' | 'easyJoinInfo' | 'genderSelection' | 'ageInput' | 'regionSelection' | 'contactInput' | 'autoMatchStep2_6' | 'autoMatchStep3' | 'interestRegistration' | 'interestStep1' | 'interestStep2' | 'interestStep3' | 'preferenceList';
 
 function App() {
   const [screen, setScreen] = useState<Screen>('life');
@@ -93,6 +97,15 @@ function App() {
   const [interestSettings, setInterestSettings] = useState<{
     preferredDay?: 'wednesday' | 'friday';
     notificationMethod?: 'email' | 'push' | 'both';
+  }>({});
+
+  // 사용자 추가 정보 상태
+  const [userAdditionalInfo, setUserAdditionalInfo] = useState<{
+    gender?: string;
+    age?: number;
+    region?: string;
+    email?: string;
+    phone?: string;
   }>({});
 
   // 인증 상태 확인
@@ -384,9 +397,11 @@ function App() {
     else if (screen === 'preferenceList') setScreen('autoMatchStep1');
     else if (screen === 'weeklyMeetingInfo') setScreen('autoMatchStep1');
     else if (screen === 'easyJoinInfo') setScreen('weeklyMeetingInfo');
-    else if (screen === 'autoMatchStep2_5') setScreen('easyJoinInfo');
-    else if (screen === 'autoMatchStep2_6') setScreen('autoMatchStep2_5');
-    else if (screen === 'autoMatchStep3') setScreen('autoMatchStep2_6');
+    else if (screen === 'genderSelection') setScreen('easyJoinInfo');
+    else if (screen === 'ageInput') setScreen('genderSelection');
+    else if (screen === 'regionSelection') setScreen('ageInput');
+    else if (screen === 'contactInput') setScreen('regionSelection');
+    else if (screen === 'autoMatchStep3') setScreen('contactInput');
     else if (screen === 'interestRegistration') setScreen('autoMatchResult');
     else if (screen === 'interestStep1') setScreen('autoMatchStep3');
     else if (screen === 'interestStep2') setScreen('interestStep1');
@@ -477,19 +492,44 @@ function App() {
   };
 
   const handleWeeklyMeetingInfoNext = () => {
-    setScreen('easyJoinInfo'); // 간편 참여 정보 페이지로
+    setScreen('easyJoinInfo'); // 간편 참여로 바로 이동
   };
 
   const handleEasyJoinInfoNext = () => {
-    setScreen('autoMatchStep2_5'); // 상상 페이지로
+    setScreen('genderSelection'); // 성별 선택 페이지로
+  };
+
+  const handleGenderSelectionNext = (gender: string) => {
+    setUserAdditionalInfo(prev => ({ ...prev, gender }));
+    setScreen('ageInput');
+  };
+
+  const handleAgeInputNext = (age: number) => {
+    setUserAdditionalInfo(prev => ({ ...prev, age }));
+    setScreen('regionSelection');
+  };
+
+  const handleRegionSelectionNext = (region: string) => {
+    setUserAdditionalInfo(prev => ({ ...prev, region }));
+    setScreen('contactInput');
+  };
+
+  const handleContactInputNext = (contactInfo: { email: string; phone: string }) => {
+    setUserAdditionalInfo(prev => ({ 
+      ...prev, 
+      email: contactInfo.email, 
+      phone: contactInfo.phone 
+    }));
+    console.log('완성된 사용자 정보:', { ...userAdditionalInfo, ...contactInfo });
+    setScreen('autoMatchStep3'); // 다음 단계로
   };
 
   const handleAutoMatchStep2_5Next = () => {
-    setScreen('autoMatchStep2_6');
+    setScreen('easyJoinInfo'); // 간편 참여 페이지로
   };
 
   const handleAutoMatchStep2_6Next = () => {
-    setScreen('autoMatchStep3');
+    setScreen('easyJoinInfo'); // 간편 참여 페이지로
   };
 
   const handleAutoMatchStep3Continue = () => {
@@ -742,6 +782,26 @@ function App() {
           onBack={handleGoBack}
           favoriteMovie={autoMatchData.favoriteMovie}
           favoriteArtist={autoMatchData.favoriteArtist}
+        />;
+      case 'genderSelection':
+        return <GenderSelectionView
+          onNext={handleGenderSelectionNext}
+          onBack={handleGoBack}
+        />;
+      case 'ageInput':
+        return <AgeInputView
+          onNext={handleAgeInputNext}
+          onBack={handleGoBack}
+        />;
+      case 'regionSelection':
+        return <RegionSelectionView
+          onNext={handleRegionSelectionNext}
+          onBack={handleGoBack}
+        />;
+      case 'contactInput':
+        return <ContactInputView
+          onNext={handleContactInputNext}
+          onBack={handleGoBack}
         />;
       case 'autoMatchStep2_5':
         return <AutoMatchStep2_5View

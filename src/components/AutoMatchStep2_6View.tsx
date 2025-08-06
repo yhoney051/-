@@ -36,13 +36,13 @@ const AutoMatchStep2_6View: React.FC<AutoMatchStep2_6ViewProps> = ({
 
   return (
     <div className="auto-match-result-view">
-      <DevPageIndicator pageNumber="4-2.5" pageName="알림미리보기" />
+      <DevPageIndicator pageNumber="2" />
       <button className="back-btn" onClick={onBack}>← 뒤로</button>
       
       <ProgressIndicator 
-        currentStep={3} 
+        currentStep={4} 
         totalSteps={4} 
-        stepTitles={['발견 & 상세정보', '행복한 상상', '알림 미리보기', '다음 단계']}
+        stepTitles={['발견 & 상세정보', '정기 모임', '간편 참여', '매칭 결과']}
       />
       
       <div className="match-result-container">

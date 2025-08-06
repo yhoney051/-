@@ -16,7 +16,7 @@ const AutoMatchStep3View: React.FC<AutoMatchStep3ViewProps> = ({
 }) => {
   return (
     <div className="auto-match-result-view">
-      <DevPageIndicator pageNumber="4-3" pageName="다음단계" />
+      <DevPageIndicator pageNumber="7" />
       <button className="back-btn" onClick={onBack}>← 뒤로</button>
       
       <ProgressIndicator 
